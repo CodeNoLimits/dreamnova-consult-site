@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  /* Backgrounds */
+  --bg-deep: #06060C;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+
+  /* Accents */
+  --accent-lavender: #8B7FFF;
+  --accent-teal: #64DFDF;
+  --accent-coral: #FF8A80;
+  --accent-gold: #FFD93D;
+
+  /* Text */
+  --text-primary: #EEEEF5;
+  --text-secondary: rgba(238, 238, 245, 0.5);
+  --text-muted: rgba(238, 238, 245, 0.3);
+
+  /* Radius */
+  --radius-card: 24px;
+  --radius-button: 14px;
+  --radius-pill: 100px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Background canvas ── */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  animation: orbFloat linear infinite;
+}
+
+.bg-orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-lavender), transparent 70%);
+  top: -10%;
+  left: -10%;
+  opacity: 0.15;
+  animation-duration: 20s;
+}
+
+.bg-orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
+  bottom: -10%;
+  right: -10%;
+  opacity: 0.10;
+  animation-duration: 25s;
+  animation-direction: reverse;
+}
+
+.bg-orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--accent-coral), transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.05;
+  animation-duration: 30s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40px, -30px) scale(1.05); }
+  50% { transform: translate(20px, 40px) scale(0.95); }
+  75% { transform: translate(-30px, 20px) scale(1.02); }
+}
+
+/* ── Glass card ── */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-card);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--glass-highlight);
+  transform: translateY(-4px);
+}
+
+/* ── Crystal shape ── */
+.crystal-shape {
+  background: linear-gradient(135deg, var(--accent-lavender), var(--accent-teal));
+  transform: rotate(45deg);
+  border-radius: 24px;
+  opacity: 0.15;
+  animation: crystalRotate 60s linear infinite;
+  position: absolute;
+  pointer-events: none;
+}
+
+@keyframes crystalRotate {
+  from { transform: rotate(45deg); }
+  to { transform: rotate(405deg); }
+}
+
+/* ── Shimmer text ── */
+.shimmer-text {
+  background: linear-gradient(90deg,
+    var(--accent-lavender),
+    var(--accent-teal),
+    var(--accent-coral),
+    var(--accent-lavender)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 8s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* ── Pulse badge ── */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  animation: pulseDot 2s ease infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.5; }
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Section spacing ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  section { padding: 8rem 2rem; }
+}
+
+/* ── Constellation line ── */
+.constellation-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--accent-lavender),
+    var(--accent-teal),
+    transparent
+  );
+  opacity: 0.3;
+  transform: translateY(-50%);
+}
